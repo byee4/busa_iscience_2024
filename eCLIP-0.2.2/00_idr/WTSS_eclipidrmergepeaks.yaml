@@ -1,0 +1,27 @@
+#!/usr/bin/env eCLIP_merge_peaks
+
+rep1_clip_bam_file:
+  class: File
+  path: inputs/PARP13.WTSS1_IP.A01.r1.fqTrTr.sorted.STARUnmapped.out.sorted.STARAligned.outSo.rmDupSo.merged.r2.bam
+
+rep1_input_bam_file:
+  class: File
+  path: inputs/PARP13.WTSS1_IN.NIL.r1.fqTrTr.sorted.STARUnmapped.out.sorted.STARAligned.outSo.rmDupSo.r2.bam
+
+rep1_peaks_bed_file:
+  class: File
+  path: inputs/PARP13.WTSS1_IP.A01.r1.fqTrTr.sorted.STARUnmapped.out.sorted.STARAligned.outSo.rmDupSo.merged.r2.peakClusters.bed
+
+rep2_clip_bam_file:
+  class: File
+  path: inputs/PARP13.WTSS2_IP.C01.r1.fqTrTr.sorted.STARUnmapped.out.sorted.STARAligned.outSo.rmDupSo.merged.r2.bam
+rep2_input_bam_file:
+  class: File
+  path: inputs/PARP13.WTSS2_IN.NIL.r1.fqTrTr.sorted.STARUnmapped.out.sorted.STARAligned.outSo.rmDupSo.r2.bam
+rep2_peaks_bed_file:
+  class: File
+  path: inputs/PARP13.WTSS2_IP.C01.r1.fqTrTr.sorted.STARUnmapped.out.sorted.STARAligned.outSo.rmDupSo.merged.r2.peakClusters.bed
+
+### FINAL OUTPUTS
+merged_peaks_bed: WTSS.01v02.IDR.out.0102merged.bed
+merged_peaks_custombed: WTSS.01v02.IDR.out.0102merged.custombed

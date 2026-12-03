@@ -1,0 +1,109 @@
+#!/usr/bin/env eCLIP_pairedend
+
+### eCLIP_pairedend ###
+### wf_get_peaks_scatter.cwl ###
+
+dataset: "PARP13"
+
+speciesGenomeDir:
+  class: Directory
+  path: inputs/hg19_star_sjdb
+
+repeatElementGenomeDir:
+  class: Directory
+  path: inputs/hg_repbase_starindex
+
+species: hg19
+
+chrom_sizes:
+  class: File
+  path: inputs/hg19.chrom.sizes
+
+barcodesfasta:
+  class: File
+  path: inputs/yeolabbarcodes_20170101.fasta
+
+randomer_length: "10"
+
+samples:
+  -
+    - ip_read:
+      name: WT3P1_IP
+      barcodeids: [A01, B06]
+      read1:
+        class: File
+        path: /projects/ps-yeolab/seqdata/igm-storage1.ucsd.edu/160621_K00180_0212_AH7VCTBBXX/Data/Fastq_v2/WT3P1P_S10_L005_R1_001.fastq.gz
+      read2:
+        class: File
+        path: /projects/ps-yeolab/seqdata/igm-storage1.ucsd.edu/160621_K00180_0212_AH7VCTBBXX/Data/Fastq_v2/WT3P1P_S10_L005_R2_001.fastq.gz
+
+    - input_read:
+      name: WT3P1_IN
+      barcodeids: [NIL, NIL]
+      read1:
+        class: File
+        path: /projects/ps-yeolab/seqdata/igm-storage1.ucsd.edu/160621_K00180_0212_AH7VCTBBXX/Data/Fastq_v2/WT3P1I_S12_L005_R1_001.fastq.gz
+      read2:
+        class: File
+        path: /projects/ps-yeolab/seqdata/igm-storage1.ucsd.edu/160621_K00180_0212_AH7VCTBBXX/Data/Fastq_v2/WT3P1I_S12_L005_R2_001.fastq.gz
+  -
+    - ip_read:
+      name: WT3P2_IP
+      barcodeids: [C01, D8f]
+      read1:
+        class: File
+        path: /projects/ps-yeolab/seqdata/igm-storage1.ucsd.edu/160621_K00180_0212_AH7VCTBBXX/Data/Fastq_v3/WT3P2P_S10_L006_R1_001.fastq.gz
+      read2:
+        class: File
+        path: /projects/ps-yeolab/seqdata/igm-storage1.ucsd.edu/160621_K00180_0212_AH7VCTBBXX/Data/Fastq_v3/WT3P2P_S10_L006_R2_001.fastq.gz
+
+    - input_read:
+      name: WT3P2_IN
+      barcodeids: [NIL, NIL]
+      read1:
+        class: File
+        path: /projects/ps-yeolab/seqdata/igm-storage1.ucsd.edu/160621_K00180_0212_AH7VCTBBXX/Data/Fastq_v3/WT3P2I_caution_S6_L006_R1_001.fastq.gz
+      read2:
+        class: File
+        path: /projects/ps-yeolab/seqdata/igm-storage1.ucsd.edu/160621_K00180_0212_AH7VCTBBXX/Data/Fastq_v3/WT3P2I_caution_S6_L006_R2_001.fastq.gz
+
+  -
+    - ip_read:
+      name: WTSS1_IP
+      barcodeids: [A01, B06]
+      read1:
+        class: File
+        path: /projects/ps-yeolab/seqdata/igm-storage1.ucsd.edu/160621_K00180_0212_AH7VCTBBXX/Data/Fastq_v2/WTSS1P_S13_L005_R1_001.fastq.gz
+      read2:
+        class: File
+        path: /projects/ps-yeolab/seqdata/igm-storage1.ucsd.edu/160621_K00180_0212_AH7VCTBBXX/Data/Fastq_v2/WTSS1P_S13_L005_R2_001.fastq.gz
+
+    - input_read:
+      name: WTSS1_IN
+      barcodeids: [NIL, NIL]
+      read1:
+        class: File
+        path: /projects/ps-yeolab/seqdata/igm-storage1.ucsd.edu/160621_K00180_0212_AH7VCTBBXX/Data/Fastq_v2/WTSS1I_caution_S14_L005_R1_001.fastq.gz
+      read2:
+        class: File
+        path: /projects/ps-yeolab/seqdata/igm-storage1.ucsd.edu/160621_K00180_0212_AH7VCTBBXX/Data/Fastq_v2/WTSS1I_caution_S14_L005_R2_001.fastq.gz
+  -
+    - ip_read:
+      name: WTSS2_IP
+      barcodeids: [C01, D8f]
+      read1:
+        class: File
+        path: /projects/ps-yeolab/seqdata/igm-storage1.ucsd.edu/160621_K00180_0212_AH7VCTBBXX/Data/Fastq_v3/WTSS2P_S11_L006_R1_001.fastq.gz
+      read2:
+        class: File
+        path: /projects/ps-yeolab/seqdata/igm-storage1.ucsd.edu/160621_K00180_0212_AH7VCTBBXX/Data/Fastq_v3/WTSS2P_S11_L006_R2_001.fastq.gz
+
+    - input_read:
+      name: WTSS2_IN
+      barcodeids: [NIL, NIL]
+      read1:
+        class: File
+        path: /projects/ps-yeolab/seqdata/igm-storage1.ucsd.edu/160621_K00180_0212_AH7VCTBBXX/Data/Fastq_v3/WTSS2I_S9_L006_R1_001.fastq.gz
+      read2:
+        class: File
+        path: /projects/ps-yeolab/seqdata/igm-storage1.ucsd.edu/160621_K00180_0212_AH7VCTBBXX/Data/Fastq_v3/WTSS2I_S9_L006_R2_001.fastq.gz

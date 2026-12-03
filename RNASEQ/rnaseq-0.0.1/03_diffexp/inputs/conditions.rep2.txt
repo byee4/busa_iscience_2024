@@ -1,0 +1,10 @@
+sample	treatment	condition	v
+inputs.SA.KO3P1_S20_L007_R1_001.fastqTrSoU1SoMaSo.bam	KO3P	KO	3P
+inputs.SA.KO3P2_S13_L006_R1_001.fastqTrSoU1SoMaSo.bam	KO3P	KO	3P
+inputs.SA.KOSS1_S12_L006_R1_001.fastqTrSoU1SoMaSo.bam	KOSS	KO	SS
+inputs.SA.KOSS2_S23_L007_R1_001.fastqTrSoU1SoMaSo.bam	KOSS	KO	SS
+inputs.SA.WT3P1_S19_L007_R1_001.fastqTrSoU1SoMaSo.bam	WT3P	WT	3P
+inputs.SA.WT3P2_S22_L007_R1_001.fastqTrSoU1SoMaSo.bam	WT3P	WT	3P
+inputs.SA.WTSS1_S11_L006_R1_001.fastqTrSoU1SoMaSo.bam	WTSS	WT	SS
+inputs.SA.WTSS2_S21_L007_R1_001.fastqTrSoU1SoMaSo.bam	WTSS	WT	SS
+

@@ -1,0 +1,39 @@
+#!/usr/bin/env DESeq2.cwl
+
+# Either featureCounts (default) or a count matrix.
+# Change 'col_skip' number if this file is not
+# a featureCounts output.
+counts:
+  class: File
+  path: inputs/counts.rep2.txt
+
+# A file containing sample->conditions values
+conditions:
+  class: File
+  path: inputs/conditions.rep2.txt
+
+# Output file (and prefix)
+output: biorep2_p3_vs_ss_ko.diffexp.txt
+
+# Filters out average count
+filter_avg: 4
+
+# Perform DE with respect to base_ref (ie. geneA is upregulated
+# in 'knockout' with respect to 'wt' = positive fold change
+base_ref: KOSS
+alt: KO3P
+# Number of columns to skip that are not expression counts.
+# In featureCounts outputs, there are typically 6 non-countable
+# columns. Default: 6
+col_skip: 6
+
+# Given a table of associated sample->conditions, which
+# column should we use to contrast?
+column: treatment
+
+plot_ma: true
+plot_pca: true
+
+beta_prior: false
+additional_factor: NONE
+use_all_samples: false
