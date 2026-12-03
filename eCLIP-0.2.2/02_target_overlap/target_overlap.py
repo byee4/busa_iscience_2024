@@ -12,15 +12,13 @@ import argparse
 ANNOTATED = '../01_annotate/outputs/{}.01v02.IDR.out.0102merged.bed.annotated'
 
 
-def target_genes(path, rename=None):
+def target_genes(path):
     genes = set()
     with open(path) as f:
         for line in f:
             gene = line.rstrip('\n').split('\t')[7]
             if ',' in gene:
                 continue
-            if rename:
-                gene = rename.get(gene, gene)
             genes.add(gene)
     return genes
 
@@ -31,9 +29,10 @@ def main():
     parser.add_argument('--p3', default=ANNOTATED.format('WT3P'))
     args = parser.parse_args()
 
-    # V. Busa's copy of WTSS_peaks.tsv renames MARCH6 to MARCHF6 (3 rows); WT3P_peaks.tsv is unedited.
-    # Applied here to reproduce the published Fig 3A counts (518 shared / 212 ssRNA-only / 495 3p-RNA-only).
-    ss = target_genes(args.ss, rename={'MARCH6': 'MARCHF6'})
+    # Unedited annotator output: 519 shared / 211 ssRNA-only / 494 3p-RNA-only. The published Fig 3A
+    # (518/212/495) used V. Busa's copy of WTSS_peaks.tsv, which renames MARCH6 to MARCHF6 in WTSS only
+    # (see commit 502fb54 and issue #1).
+    ss = target_genes(args.ss)
     p3 = target_genes(args.p3)
 
     print(f'ssRNA genes\t{len(ss)}')
